@@ -69,6 +69,16 @@
           "description": "Skips the setup wizard so the admin above can log in straight away",
           "isOptional": false
         },
+        "OVERWRITE_SETTING_Webdav_Integration_Enabled": {
+          "defaultValue": "false",
+          "description": "Keeps the WebDAV integration off: on 8.9 it lets any signed-in user reach internal addresses (GHSA-jj8v-v35f-4qmf)",
+          "isOptional": false
+        },
+        "SETTINGS_BLOCKED": {
+          "defaultValue": "Webdav_Integration_Enabled",
+          "description": "Settings that cannot be changed in the admin area (comma-separated). Keeps WebDAV off for good",
+          "isOptional": false
+        },
         "DEPLOY_METHOD": {
           "defaultValue": "docker",
           "description": "Reported in Rocket.Chat statistics",
