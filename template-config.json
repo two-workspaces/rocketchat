@@ -74,6 +74,11 @@
           "description": "Keeps the WebDAV integration off: on 8.9 it lets any signed-in user reach internal addresses (GHSA-jj8v-v35f-4qmf)",
           "isOptional": false
         },
+        "Accounts_RegistrationForm": {
+          "defaultValue": "Disabled",
+          "description": "Registration on first boot: Disabled, Public or Secret URL. Change it later in Settings > Accounts > Registration",
+          "isOptional": false
+        },
         "SETTINGS_BLOCKED": {
           "defaultValue": "Webdav_Integration_Enabled",
           "description": "Settings that cannot be changed in the admin area (comma-separated). Keeps WebDAV off for good",

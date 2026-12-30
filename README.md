@@ -35,7 +35,7 @@ The stack is two services: Rocket.Chat and MongoDB.
 
 **Sign in** at the Rocket.Chat service's Railway domain as `admin` with the `ADMIN_PASS` value from the Rocket.Chat service's Variables tab. The first boot creates the database, so give it a couple of minutes. Change the password afterwards in My Account; the `ADMIN_*` variables are only read while no admin exists.
 
-**Inviting people.** Registration is open by default: anyone who has your URL can create an account. For a private workspace, set Settings → Accounts → Registration → Registration Form to Disabled, then add accounts under Administration → Workspace → Users. Railway only allows outbound SMTP on the Pro plan; to send invitation and password-reset email, configure SMTP under Settings → Email → SMTP.
+**Inviting people.** Registration is closed on new deploys: add accounts under Administration → Workspace → Users. To let people sign up themselves, set Settings → Accounts → Registration → Registration Form to Public, or to Secret URL for a private sign-up link; your choice survives redeploys. Deploys made before 2026-12-30 started with registration open, so anyone who has the URL can create an account until you set it to Disabled. Railway only allows outbound SMTP on the Pro plan; to send invitation and password-reset email, configure SMTP under Settings → Email → SMTP.
 
 **Mobile apps and push notifications.** The official mobile and desktop apps connect to your Railway URL. Push notifications go through Rocket.Chat Cloud, so register the workspace under Administration → Workspace → Registration (or paste a token into `REG_TOKEN`). The free Starter plan covers small teams.
 
