@@ -2,13 +2,13 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/rocketchat-workspace?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=rocketchat-workspace)
 
-[Rocket.Chat](https://rocket.chat/) is the open-source team chat platform and self-hosted Slack alternative: public and private channels, direct messages, threads, file sharing, audio and video calls, an omnichannel inbox for customer conversations, and integrations through webhooks, bots and a REST API. This template runs Rocket.Chat 8.9.3 (LTS) on the official image with MongoDB 8.0 as a replica set that sets itself up, and creates your admin account on first boot, so there is no setup wizard to race through.
+[Rocket.Chat](https://rocket.chat/) is the open-source team chat platform and self-hosted Slack alternative: public and private channels, direct messages, threads, file sharing, audio and video calls, an omnichannel inbox for customer conversations, and integrations through webhooks, bots and a REST API. This template runs Rocket.Chat 8.9.4 (LTS) on the official image with MongoDB 8.0 as a replica set that sets itself up, and creates your admin account on first boot, so there is no setup wizard to race through.
 
 ## About Hosting Rocket.Chat
 
 The stack is two services: Rocket.Chat and MongoDB.
 
-- **Upstream's own image, pinned.** Rocket.Chat runs from the official `rocketchat/rocket.chat:8.9.3` image, unmodified. MongoDB 8.0 is the version Rocket.Chat 8.9 is built and tested against.
+- **Upstream's own image, pinned.** Rocket.Chat runs from the official `rocketchat/rocket.chat:8.9.4` image, unmodified. MongoDB 8.0 is the version Rocket.Chat 8.9 is built and tested against.
 - **A replica set that sets itself up.** Rocket.Chat needs MongoDB running as a replica set for its real-time change streams. Here MongoDB initiates a single-node replica set on first boot, creates the root user, and comes back as primary after every restart and redeploy. No `rs.initiate()` by hand, no keyfile to manage.
 - **Admin ready, wizard skipped.** The first boot creates the admin account from the `ADMIN_*` variables with a generated password, and marks the setup wizard as done. Nobody else can claim the workspace.
 - **Files stored in MongoDB.** Uploads go to GridFS in the same database, so one volume holds all your data.
@@ -53,7 +53,9 @@ The stack is two services: Rocket.Chat and MongoDB.
 
 **Rocket.Chat 9.** This template stays on 8.9, the long-term support release, which gets security fixes until October 31, 2027. Before you move to 9.x yourself, know that [LDAP, SAML and custom OAuth sign-in then need a Starter or paid plan](https://docs.rocket.chat/docs/prepare-for-authentication-changes-in-9-0-0), WebDAV and several social logins are removed, and there is no way back: 8.9 does not start on a database that 9.x has opened. Back up the MongoDB volume first.
 
-**Upgrading an older deploy to 8.9.3 (security release).** 8.9.2 fixed a critical account-takeover flaw (GHSA-275v-8m8g-q3wq), and 8.9.3 adds another security hotfix and repairs password reset by email. If your deploy is older than 2026-12-17: first add the variable `HTTP_FORWARDED_COUNT` = `2` to the Rocket.Chat service, then change its image to `rocketchat/rocket.chat:8.9.3`. Deploys that already run 8.9.2 only need the new image. Without the variable, 8.9.2 and later reject web sign-ins and saved sessions behind Railway's proxy ("Rejected malformed login failure payload" in the logs, the browser hangs on the loading screen; [#44175](https://github.com/RocketChat/Rocket.Chat/issues/44175)). The value must equal the number of addresses in `X-Forwarded-For`, which on Railway is two (your visitor and Railway's edge); if you put another proxy such as Cloudflare in front, add one for it.
+**Upgrade to 8.9.4 now (critical security release).** Anyone on the internet can take over accounts, including the admin's, on 8.9.3 and older, without signing in ([GHSA-c4hh-x6mf-88r9](https://github.com/RocketChat/Rocket.Chat/security/advisories/GHSA-c4hh-x6mf-88r9)). Rocket.Chat has seen it used in real attacks, and there is no workaround. An update of this template does not change the Rocket.Chat image on a deploy you already have, so do it by hand: open the Rocket.Chat service, go to Settings → Source, set the image to `rocketchat/rocket.chat:8.9.4` and deploy. Your messages and files stay. Afterwards, check the list of admins and recent password changes, reset the passwords and two-factor codes of admin accounts, and sign out their other sessions.
+
+**If your deploy is older than 2026-12-17**, first add the variable `HTTP_FORWARDED_COUNT` = `2` to the Rocket.Chat service, then change the image. Without it, 8.9.2 and later reject web sign-ins and saved sessions behind Railway's proxy ("Rejected malformed login failure payload" in the logs, the browser hangs on the loading screen; [#44175](https://github.com/RocketChat/Rocket.Chat/issues/44175)). The value must equal the number of addresses in `X-Forwarded-For`, which on Railway is two (your visitor and Railway's edge); if you put another proxy such as Cloudflare in front, add one for it.
 
 ## Why Deploy Rocket.Chat on Railway?
 
